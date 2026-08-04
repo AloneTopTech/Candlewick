@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Privacy Policy for Candlewick, an offline paper-trading sandbox with a synthetic market engine.">
+
+    <title>Candlewick — Privacy Policy</title>
+
+    <style>
+        :root {
+            --terminal: #0b0f14;
+            --terminal-2: #111823;
+            --panel: #17202c;
+            --panel-light: #1e2a38;
+            --grid: rgba(117, 165, 205, 0.08);
+            --cyan: #4fd1c5;
+            --blue: #5fa8ff;
+            --amber: #f3b85b;
+            --green: #56c28b;
+            --red: #ec6b6b;
+            --violet: #a987ff;
+            --white: #f4f7fb;
+            --muted: #a7b2c1;
+            --paper: #f3f5f8;
+            --surface: #ffffff;
+            --ink: #26303d;
+            --text-muted: #6d7785;
+            --line: #dbe1e8;
+            --warning: #fff4dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+                var(--terminal);
+            background-size: 34px 34px;
+        }
+
+        .terminal {
+            width: min(95%, 1160px);
+            margin: 34px auto;
+            overflow: hidden;
+            border: 1px solid #2b3948;
+            border-radius: 22px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .system-bar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 18px;
+            align-items: center;
+            padding: 14px 20px;
+            color: var(--white);
+            background: #070a0e;
+            border-bottom: 1px solid #263443;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            letter-spacing: 0.7px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            color: var(--muted);
+        }
+
+        .system-status::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 5px rgba(86, 194, 139, 0.12);
+        }
+
+        .ticker {
+            overflow: hidden;
+            background: #0d131b;
+            border-bottom: 1px solid #263443;
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker 28s linear infinite;
+        }
+
+        .ticker-item {
+            padding: 10px 22px;
+            color: #b8c4d2;
+            border-right: 1px solid #23303d;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .ticker-item strong {
+            margin-left: 8px;
+            color: var(--cyan);
+        }
+
+        .ticker-item.down strong {
+            color: var(--red);
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .market-shell {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            min-height: 520px;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 18% 14%, rgba(79, 209, 197, 0.10), transparent 24%),
+                linear-gradient(145deg, var(--terminal-2), #0b1118);
+        }
+
+        .intro-panel {
+            padding: 58px 50px;
+            border-right: 1px solid #2a3745;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 12px;
+            color: var(--terminal);
+            background: #c9fbf6;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .intro-panel h1 {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: clamp(48px, 8vw, 78px);
+            line-height: 0.95;
+            letter-spacing: -3px;
+        }
+
+        .intro-panel p {
+            max-width: 650px;
+            margin: 22px 0 0;
+            color: #c6d0dc;
+            font-size: 17px;
+        }
+
+        .market-facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .fact {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        .fact strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--amber);
+        }
+
+        .fact span {
+            color: #9eabba;
+            font-size: 13px;
+        }
+
+        .chart-panel {
+            display: flex;
+            flex-direction: column;
+            padding: 26px;
+            background: rgba(8, 12, 18, 0.58);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .chart-header strong {
+            display: block;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 18px;
+        }
+
+        .chart-header span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .pnl {
+            text-align: right;
+        }
+
+        .pnl strong {
+            color: var(--green);
+        }
+
+        .chart {
+            position: relative;
+            flex: 1;
+            min-height: 280px;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(95, 168, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(95, 168, 255, 0.08) 1px, transparent 1px),
+                #0c121a;
+            background-size: 36px 36px;
+            border: 1px solid #293746;
+            border-radius: 12px;
+        }
+
+        .chart svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-line {
+            fill: none;
+            stroke: var(--cyan);
+            stroke-width: 4;
+            filter: drop-shadow(0 0 7px rgba(79, 209, 197, 0.42));
+        }
+
+        .chart-area {
+            fill: url(#chartGradient);
+        }
+
+        .order-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .order-box {
+            padding: 13px;
+            text-align: center;
+            background: var(--panel);
+            border: 1px solid #2c3a49;
+            border-radius: 9px;
+        }
+
+        .order-box strong {
+            display: block;
+            color: var(--blue);
+            margin-bottom: 3px;
+        }
+
+        .order-box span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .privacy-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            color: white;
+            background: #090d12;
+            border-top: 1px solid #263443;
+            border-bottom: 1px solid #263443;
+        }
+
+        .privacy-cell {
+            padding: 20px 13px;
+            text-align: center;
+            border-right: 1px solid #263443;
+        }
+
+        .privacy-cell:last-child {
+            border-right: none;
+        }
+
+        .privacy-cell strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #dce5ef;
+        }
+
+        .privacy-cell span {
+            color: #8f9cab;
+            font-size: 12px;
+        }
+
+        main {
+            padding: 52px;
+            background: var(--paper);
+        }
+
+        .disclosure {
+            display: grid;
+            grid-template-columns: 76px 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 46px;
+            padding: 24px;
+            background: var(--warning);
+            border: 1px solid #eed7a5;
+            border-radius: 16px;
+        }
+
+        .disclosure-icon {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            color: #2b2418;
+            background: var(--amber);
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .disclosure strong {
+            color: #5e481f;
+        }
+
+        .disclosure p {
+            margin: 4px 0 0;
+        }
+
+        .ledger {
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .ledger-head {
+            display: grid;
+            grid-template-columns: 150px 1fr 90px;
+            color: white;
+            background: #202936;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ledger-head div {
+            padding: 15px 18px;
+            border-right: 1px solid #3b4754;
+        }
+
+        .ledger-head div:last-child {
+            border-right: none;
+        }
+
+        .ledger-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 90px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .ledger-row:last-child {
+            border-bottom: none;
+        }
+
+        .ledger-code,
+        .ledger-content,
+        .ledger-status {
+            padding: 26px 20px;
+        }
+
+        .ledger-code {
+            color: var(--text-muted);
+            background: #f7f8fa;
+            border-right: 1px solid var(--line);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .ledger-content {
+            min-width: 0;
+        }
+
+        .ledger-content h2 {
+            margin: 0 0 11px;
+            color: #26313f;
+            font-size: 24px;
+        }
+
+        .ledger-content p {
+            margin: 8px 0;
+            color: var(--text-muted);
+        }
+
+        .ledger-status {
+            display: grid;
+            place-items: center;
+            background: #fbfcfd;
+            border-left: 1px solid var(--line);
+        }
+
+        .status-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 6px rgba(86, 194, 139, 0.12);
+        }
+
+        .ledger-row:nth-child(3n + 2) .status-dot {
+            background: var(--blue);
+            box-shadow: 0 0 0 6px rgba(95, 168, 255, 0.12);
+        }
+
+        .ledger-row:nth-child(3n) .status-dot {
+            background: var(--amber);
+            box-shadow: 0 0 0 6px rgba(243, 184, 91, 0.12);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px;
+            margin-top: 17px;
+        }
+
+        .data-card {
+            padding: 15px;
+            background: #f2f5f8;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+        }
+
+        .data-card strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #2a3542;
+        }
+
+        .local-note {
+            margin-top: 17px;
+            padding: 18px;
+            background: #eaf7f5;
+            border-left: 4px solid var(--cyan);
+            border-radius: 9px;
+        }
+
+        .risk-note {
+            margin-top: 17px;
+            padding: 18px;
+            background: #fff0f0;
+            border-left: 4px solid var(--red);
+            border-radius: 9px;
+        }
+
+        .contact {
+            margin-top: 18px;
+            padding: 22px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(145deg, #24303e, #111820);
+            border-radius: 11px;
+        }
+
+        .contact strong {
+            color: #c8fff9;
+        }
+
+        .contact a {
+            color: #c8fff9;
+            font-weight: bold;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px;
+            color: #8c99a8;
+            background: #0b1016;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .terminal {
+                margin: 16px auto;
+            }
+
+            .system-bar {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .system-status {
+                justify-content: flex-start;
+            }
+
+            .market-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-panel {
+                border-right: none;
+                border-bottom: 1px solid #2a3745;
+                padding: 44px 24px;
+            }
+
+            .chart-panel {
+                min-height: 420px;
+            }
+
+            .privacy-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .privacy-cell:nth-child(even) {
+                border-right: none;
+            }
+
+            .privacy-cell:last-child {
+                grid-column: 1 / -1;
+                border-top: 1px solid #263443;
+            }
+
+            main {
+                padding: 32px 22px 40px;
+            }
+
+            .disclosure {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .disclosure-icon {
+                margin: 0 auto;
+            }
+
+            .ledger-head {
+                display: none;
+            }
+
+            .ledger-row {
+                grid-template-columns: 1fr;
+            }
+
+            .ledger-code {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .ledger-status {
+                display: none;
+            }
+
+            .data-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .market-facts,
+            .order-row,
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .privacy-cell {
+                border-right: none;
+                border-bottom: 1px solid #263443;
+            }
+
+            .privacy-cell:last-child {
+                grid-column: auto;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+    <div class="system-bar">
+        <div>CANDLEWICK / SYNTHETIC MARKET TERMINAL</div>
+
+        <div>PRIVACY POLICY</div>
+
+        <div class="system-status">
+            Offline simulation active
+        </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+
+            <div class="ticker-item">CWK-ALPHA <strong>+1.84%</strong></div>
+            <div class="ticker-item down">CWK-BETA <strong>-0.72%</strong></div>
+            <div class="ticker-item">CWK-DELTA <strong>+2.16%</strong></div>
+            <div class="ticker-item">CWK-OMEGA <strong>+0.43%</strong></div>
+            <div class="ticker-item down">CWK-SIGMA <strong>-1.11%</strong></div>
+            <div class="ticker-item">SIMULATED DATA <strong>NO REAL FEED</strong></div>
+
+            <div class="ticker-item">CWK-ALPHA <strong>+1.84%</strong></div>
+            <div class="ticker-item down">CWK-BETA <strong>-0.72%</strong></div>
+            <div class="ticker-item">CWK-DELTA <strong>+2.16%</strong></div>
+            <div class="ticker-item">CWK-OMEGA <strong>+0.43%</strong></div>
+            <div class="ticker-item down">CWK-SIGMA <strong>-1.11%</strong></div>
+            <div class="ticker-item">SIMULATED DATA <strong>NO REAL FEED</strong></div>
+
+        </div>
+    </div>
+
+    <header class="market-shell">
+
+        <div class="intro-panel">
+
+            <span class="eyebrow">Privacy Policy</span>
+
+            <h1>Candlewick</h1>
+
+            <p>
+                An offline paper-trading sandbox powered by its own synthetic
+                market engine. Users can place simulated trades, follow virtual
+                profit and loss, and experiment without real money or live prices.
+            </p>
+
+            <div class="market-facts">
+
+                <div class="fact">
+                    <strong>Virtual Funds Only</strong>
+                    <span>No deposits, withdrawals, or real currency</span>
+                </div>
+
+                <div class="fact">
+                    <strong>Synthetic Prices</strong>
+                    <span>No live exchange or broker feed</span>
+                </div>
+
+                <div class="fact">
+                    <strong>Offline Engine</strong>
+                    <span>Market behavior is generated locally</span>
+                </div>
+
+                <div class="fact">
+                    <strong>No Account</strong>
+                    <span>No registration or financial profile</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="chart-panel">
+
+            <div class="chart-header">
+
+                <div>
+                    <strong>CWK-SIM</strong>
+                    <span>Synthetic market session</span>
+                </div>
+
+                <div class="pnl">
+                    <strong>+4.82%</strong>
+                    <span>Virtual P&amp;L</span>
+                </div>
+
+            </div>
+
+            <div class="chart">
+
+                <svg viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+
+                    <defs>
+                        <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4fd1c5" stop-opacity="0.32"/>
+                            <stop offset="100%" stop-color="#4fd1c5" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path class="chart-area"
+                          d="M0,255
+                             L55,235
+                             L92,246
+                             L130,198
+                             L175,214
+                             L220,170
+                             L262,184
+                             L305,118
+                             L350,142
+                             L392,105
+                             L430,132
+                             L478,76
+                             L525,92
+                             L600,44
+                             L600,320
+                             L0,320 Z"/>
+
+                    <path class="chart-line"
+                          d="M0,255
+                             L55,235
+                             L92,246
+                             L130,198
+                             L175,214
+                             L220,170
+                             L262,184
+                             L305,118
+                             L350,142
+                             L392,105
+                             L430,132
+                             L478,76
+                             L525,92
+                             L600,44"/>
+
+                </svg>
+
+            </div>
+
+            <div class="order-row">
+
+                <div class="order-box">
+                    <strong>BUY</strong>
+                    <span>Simulated order</span>
+                </div>
+
+                <div class="order-box">
+                    <strong>SELL</strong>
+                    <span>No real execution</span>
+                </div>
+
+                <div class="order-box">
+                    <strong>P&amp;L</strong>
+                    <span>Virtual result</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="privacy-strip">
+
+        <div class="privacy-cell">
+            <strong>No Real Money</strong>
+            <span>No financial transactions</span>
+        </div>
+
+        <div class="privacy-cell">
+            <strong>No Live Prices</strong>
+            <span>No exchange data feed</span>
+        </div>
+
+        <div class="privacy-cell">
+            <strong>No Brokerage</strong>
+            <span>No order routing</span>
+        </div>
+
+        <div class="privacy-cell">
+            <strong>Local Records</strong>
+            <span>Trades remain on-device</span>
+        </div>
+
+        <div class="privacy-cell">
+            <strong>No Tracking</strong>
+            <span>No advertising profile</span>
+        </div>
+
+    </div>
+
+    <main>
+
+        <div class="disclosure">
+
+            <div class="disclosure-icon">!</div>
+
+            <div>
+                <strong>Candlewick is a simulation, not a financial service.</strong>
+
+                <p>
+                    All prices, trades, balances, returns, and profit-and-loss
+                    figures are synthetic. The app does not provide brokerage,
+                    investment, banking, or financial-advisory services.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="ledger">
+
+            <div class="ledger-head">
+                <div>Record</div>
+                <div>Privacy statement</div>
+                <div>Status</div>
+            </div>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-001</div>
+
+                <div class="ledger-content">
+                    <h2>About Candlewick</h2>
+
+                    <p>
+                        Candlewick is an offline paper-trading sandbox where users
+                        can place simulated buy and sell orders, monitor virtual
+                        positions, and review synthetic profit-and-loss results.
+                    </p>
+
+                    <p>
+                        The app uses an internal market engine rather than live
+                        stock, cryptocurrency, commodity, foreign-exchange,
+                        or other market prices.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-002</div>
+
+                <div class="ledger-content">
+                    <h2>Personal Information</h2>
+
+                    <p>
+                        Candlewick does not collect names, email addresses,
+                        phone numbers, passwords, payment details, tax identifiers,
+                        government identification, contact lists, or precise location.
+                    </p>
+
+                    <p>
+                        No account, registration, investor profile,
+                        or financial questionnaire is required.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-003</div>
+
+                <div class="ledger-content">
+                    <h2>Synthetic Market Data</h2>
+
+                    <p>
+                        Prices, price movements, spreads, volatility,
+                        and market events displayed by Candlewick are generated
+                        by the application's internal simulation logic.
+                    </p>
+
+                    <div class="data-grid">
+
+                        <div class="data-card">
+                            <strong>Prices</strong>
+                            Artificially generated
+                        </div>
+
+                        <div class="data-card">
+                            <strong>Movement</strong>
+                            Calculated on-device
+                        </div>
+
+                        <div class="data-card">
+                            <strong>Events</strong>
+                            Part of the simulation
+                        </div>
+
+                        <div class="data-card">
+                            <strong>Live Feeds</strong>
+                            Not used
+                        </div>
+
+                    </div>
+
+                    <div class="local-note">
+                        Candlewick does not connect to securities exchanges,
+                        brokers, quote vendors, crypto platforms,
+                        or real-time financial-data providers.
+                    </div>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-004</div>
+
+                <div class="ledger-content">
+                    <h2>Simulated Orders and Positions</h2>
+
+                    <p>
+                        Buy orders, sell orders, trade sizes, entry prices,
+                        exit prices, open positions, and virtual balances
+                        are processed only for the paper-trading experience.
+                    </p>
+
+                    <p>
+                        Candlewick does not route orders, execute real trades,
+                        hold assets, transfer funds, or communicate with brokers.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-005</div>
+
+                <div class="ledger-content">
+                    <h2>Virtual Profit and Loss</h2>
+
+                    <p>
+                        Profit, loss, portfolio value, returns,
+                        and performance statistics are calculated from
+                        synthetic prices and simulated trades.
+                    </p>
+
+                    <div class="risk-note">
+                        Results shown in Candlewick do not represent actual
+                        investment performance and cannot predict future
+                        returns in real markets.
+                    </div>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-006</div>
+
+                <div class="ledger-content">
+                    <h2>Local Trading Journal</h2>
+
+                    <p>
+                        Candlewick may save simulated transactions,
+                        position history, virtual balances, P&amp;L records,
+                        market settings, and interface preferences
+                        in local application storage.
+                    </p>
+
+                    <p>
+                        This information remains on the user's device
+                        and is not transmitted to the developer.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-007</div>
+
+                <div class="ledger-content">
+                    <h2>No Financial Account Access</h2>
+
+                    <p>
+                        Candlewick does not connect to bank accounts,
+                        payment cards, digital wallets, brokerage accounts,
+                        cryptocurrency wallets, exchanges, or payment processors.
+                    </p>
+
+                    <p>
+                        The app cannot deposit, withdraw, transfer,
+                        invest, purchase, sell, or custody real assets.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-008</div>
+
+                <div class="ledger-content">
+                    <h2>Device Permissions</h2>
+
+                    <p>
+                        Candlewick does not request access to contacts,
+                        camera, microphone, photos, messages, call history,
+                        precise location, or personal documents.
+                    </p>
+
+                    <p>
+                        Core simulation features are designed to operate
+                        without sensitive device permissions.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-009</div>
+
+                <div class="ledger-content">
+                    <h2>Advertising, Analytics, and Tracking</h2>
+
+                    <p>
+                        Candlewick does not display third-party advertisements
+                        and does not use advertising identifiers, behavioral tracking,
+                        cross-app profiling, or analytics services that collect
+                        personal information.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-010</div>
+
+                <div class="ledger-content">
+                    <h2>Third-Party Sharing</h2>
+
+                    <p>
+                        Candlewick does not sell, rent, trade, or disclose
+                        simulated trades, virtual balances, performance records,
+                        or personal information to advertisers, data brokers,
+                        brokers, exchanges, or unrelated third parties.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-011</div>
+
+                <div class="ledger-content">
+                    <h2>Financial and Educational Disclaimer</h2>
+
+                    <p>
+                        Candlewick is intended for entertainment,
+                        experimentation, and educational simulation.
+                    </p>
+
+                    <p>
+                        Nothing in the application constitutes investment advice,
+                        a recommendation, an offer to buy or sell securities,
+                        tax guidance, legal advice, or a guarantee of results.
+                    </p>
+
+                    <p>
+                        Decisions involving real money should be based on independent
+                        research and, where appropriate, advice from qualified professionals.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-012</div>
+
+                <div class="ledger-content">
+                    <h2>Children's Privacy</h2>
+
+                    <p>
+                        Candlewick does not knowingly collect personal information
+                        from children or from any other users.
+                    </p>
+
+                    <p>
+                        The application does not support real-money trading
+                        or financial account access.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-013</div>
+
+                <div class="ledger-content">
+                    <h2>Removing Local Data</h2>
+
+                    <p>
+                        Because Candlewick does not maintain online accounts
+                        or remote personal-data records, locally stored information
+                        can generally be removed by resetting the simulation,
+                        clearing the app's storage, or uninstalling the application.
+                    </p>
+
+                    <p>
+                        Uninstalling the app may permanently remove the simulated
+                        trading journal and virtual portfolio history.
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-014</div>
+
+                <div class="ledger-content">
+                    <h2>Changes to This Policy</h2>
+
+                    <p>
+                        This Privacy Policy may be updated if future versions
+                        of Candlewick introduce new features or change
+                        how information is handled.
+                    </p>
+
+                    <p>
+                        The latest version will remain available on this page.
+                    </p>
+
+                    <p>
+                        <strong>Last updated:</strong> August 5, 2026
+                    </p>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+            <section class="ledger-row">
+
+                <div class="ledger-code">TRD-015</div>
+
+                <div class="ledger-content">
+                    <h2>Contact the Developer</h2>
+
+                    <p>
+                        Questions about Candlewick or this Privacy Policy
+                        may be sent to:
+                    </p>
+
+                    <div class="contact">
+                        <strong>Email</strong><br>
+
+                        <a href="mailto:a3202244@gmail.com">
+                            a3202244@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ledger-status">
+                    <div class="status-dot"></div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <span>© 2026 Candlewick. All rights reserved.</span>
+        <span>Synthetic market · Virtual funds · Offline simulation</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
